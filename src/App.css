@@ -1,0 +1,220 @@
+/* Styles globaux pour l'application de contrôle d'urbanisme */
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animation de fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Animation de slide in */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Styles pour les tableaux */
+.table-hover tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Styles pour les cartes */
+.card-hover {
+  transition: all 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles pour les boutons */
+.btn-primary {
+  @apply bg-emerald-600 hover:bg-emerald-700 text-white;
+}
+
+/* Styles pour les badges de statut */
+.status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Styles pour la carte */
+.map-container {
+  @apply relative w-full h-full bg-slate-100;
+}
+
+.map-marker {
+  @apply absolute transform -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-110;
+}
+
+/* Styles RTL pour l'arabe */
+[dir="rtl"] .sidebar {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .main-content {
+  margin-left: 0;
+  margin-right: 16rem;
+}
+
+[dir="rtl"] .main-content-collapsed {
+  margin-right: 4rem;
+}
+
+/* Styles pour l'impression */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  body {
+    background: white;
+  }
+  
+  .sidebar,
+  .header {
+    display: none;
+  }
+  
+  .main-content {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Styles pour les formulaires */
+.form-group {
+  @apply space-y-2;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-slate-700;
+}
+
+.form-input {
+  @apply block w-full rounded-md border-slate-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm;
+}
+
+/* Styles pour les onglets */
+.tab-active {
+  @apply border-emerald-500 text-emerald-600;
+}
+
+/* Styles pour les notifications */
+.notification-unread {
+  @apply bg-emerald-50 border-l-4 border-emerald-500;
+}
+
+/* Styles pour le drag and drop */
+.drag-over {
+  @apply border-2 border-dashed border-emerald-500 bg-emerald-50;
+}
+
+/* Styles pour les graphiques */
+.chart-bar {
+  @apply transition-all duration-300;
+}
+
+.chart-bar:hover {
+  @apply opacity-80;
+}
+
+/* Focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-emerald-500 ring-offset-2;
+}
+
+/* Disabled styles */
+*:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-current border-t-transparent;
+}
+
+/* Tooltip styles */
+.tooltip {
+  @apply invisible absolute z-50 px-2 py-1 text-xs text-white bg-slate-800 rounded opacity-0 transition-opacity;
+}
+
+.has-tooltip:hover .tooltip {
+  @apply visible opacity-100;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply transform -translate-x-full;
+  }
+  
+  .sidebar.open {
+    @apply translate-x-0;
+  }
+  
+  .main-content {
+    @apply ml-0;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .btn-primary {
+    @apply border-2 border-black;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
